@@ -1,0 +1,696 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#27151c">
+<title>For Natali — With Love, Nametso</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --wine:#552536;
+  --wine-dark:#27151c;
+  --wine-deep:#1b1116;
+  --cream:#f7f0e9;
+  --paper:#fffaf5;
+  --gold:#c9aa7b;
+  --muted:#d9c9c3;
+  --rose:#bd7d88;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--wine-deep);
+  color:var(--cream);
+  font-family:"DM Sans",sans-serif;
+  font-weight:300;
+}
+
+a { color:inherit; }
+
+section {
+  padding:88px 22px;
+  position:relative;
+  overflow:hidden;
+}
+
+.wrap {
+  width:min(100%,1050px);
+  margin:auto;
+}
+
+.eyebrow {
+  font-size:10px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--gold);
+}
+
+.serif {
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:400;
+}
+
+.hero {
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  background:radial-gradient(
+    ellipse at 50% 25%,
+    #794052 0%,
+    #42202e 38%,
+    #21141a 78%,
+    #1b1116 100%
+  );
+}
+
+.hero:before,
+.hero:after {
+  content:"";
+  position:absolute;
+  border:1px solid #c9aa7b35;
+  border-radius:50%;
+  width:65vw;
+  height:65vw;
+  max-width:700px;
+  max-height:700px;
+}
+
+.hero:after {
+  width:80vw;
+  height:80vw;
+  max-width:850px;
+  max-height:850px;
+}
+
+.hero-inner {
+  position:relative;
+  z-index:1;
+  max-width:720px;
+}
+
+.hero .tiny-heart {
+  color:#e7b8b5;
+  font-size:23px;
+  margin:25px;
+}
+
+.hero h1 {
+  font-size:clamp(62px,12vw,112px);
+  line-height:1.02;
+  margin:18px 0;
+  color:#fff8f1;
+}
+
+.hero h1 em {
+  color:#e4b9b4;
+  font-weight:400;
+}
+
+.hero .intro {
+  max-width:530px;
+  margin:20px auto;
+  color:#eadbd5;
+  font-size:16px;
+  line-height:1.9;
+}
+
+.btn {
+  display:inline-block;
+  margin-top:28px;
+  padding:14px 25px;
+  border:1px solid var(--gold);
+  background:transparent;
+  color:var(--cream);
+  text-decoration:none;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:10px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.btn:hover {
+  background:var(--gold);
+  color:#24151a;
+}
+
+.scroll-note {
+  position:absolute;
+  bottom:25px;
+  left:0;
+  right:0;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#cbb6b1;
+}
+
+.intro-section {
+  background:var(--cream);
+  color:#33232a;
+  text-align:center;
+}
+
+.intro-section .eyebrow,
+.gallery .eyebrow {
+  color:#956b54;
+}
+
+h2 {
+  font-size:clamp(34px,6vw,54px);
+  line-height:1.15;
+  margin:17px 0 22px;
+}
+
+.intro-section p {
+  color:#6c5960;
+}
+
+.copy {
+  max-width:690px;
+  margin:0 auto;
+  font-size:16px;
+  line-height:2;
+}
+
+.flourish {
+  color:#b88d69;
+  font-size:22px;
+  margin:22px 0;
+}
+
+.gallery {
+  background:#f1e6df;
+  color:#302127;
+}
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:22px;
+  margin-top:38px;
+  align-items:center;
+}
+
+.photo-card {
+  background:#fffaf5;
+  padding:12px 12px 20px;
+  box-shadow:0 16px 45px #39202b18;
+}
+
+.photo-card img {
+  display:block;
+  width:100%;
+  height:430px;
+  object-fit:cover;
+  object-position:center 30%;
+}
+
+.photo-card.second img {
+  height:340px;
+  object-position:center 25%;
+}
+
+.photo-caption {
+  font-family:"Playfair Display",serif;
+  font-style:italic;
+  color:#76505a;
+  font-size:17px;
+  padding:16px 8px 0;
+}
+
+.gallery-note {
+  font-size:13px;
+  color:#806e6d;
+  line-height:1.8;
+  margin-top:25px;
+}
+
+.letter-section {
+  background:linear-gradient(
+    145deg,
+    #321a25,
+    #57293b 55%,
+    #2b1720
+  );
+}
+
+.letter-card {
+  max-width:760px;
+  margin:auto;
+  padding:clamp(26px,6vw,58px);
+  border:1px solid #c9aa7b75;
+  background:#ffffff08;
+  box-shadow:0 20px 70px #120b1025;
+}
+
+.letter-card h2 {
+  color:#f2d9ce;
+}
+
+.letter-card p {
+  font-size:16px;
+  line-height:2.05;
+  color:#f0e2dc;
+  margin:17px 0;
+}
+
+.salutation {
+  font-family:"Playfair Display",serif;
+  font-size:22px;
+  color:#e8c5b7;
+  margin:30px 0 12px;
+}
+
+.signature {
+  font-family:"Playfair Display",serif;
+  font-style:italic;
+  font-size:25px;
+  color:#e4bd91;
+  margin-top:28px;
+}
+
+.secret-wrap {
+  text-align:center;
+  margin-top:34px;
+}
+
+.secret {
+  display:none;
+  max-width:600px;
+  margin:28px auto 0;
+  padding:25px;
+  border-top:1px solid #c9aa7b75;
+  border-bottom:1px solid #c9aa7b75;
+  animation:fade .8s ease;
+}
+
+.secret p {
+  font-family:"Playfair Display",serif;
+  font-style:italic;
+  font-size:21px;
+  color:#f4d5d1;
+}
+
+.gallery-final {
+  background:var(--cream);
+  color:#34242a;
+  text-align:center;
+}
+
+.gallery-final p {
+  color:#6e5c61;
+}
+
+.final {
+  min-height:75svh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  background:radial-gradient(
+    ellipse at center,
+    #71364a,
+    #2a1720 72%,
+    #1b1116
+  );
+}
+
+.final h2 {
+  font-size:clamp(45px,9vw,82px);
+  color:#f7e8df;
+}
+
+.final p {
+  max-width:540px;
+  line-height:2;
+  color:#e7d4d0;
+}
+
+.final .signature {
+  font-size:27px;
+}
+
+footer {
+  text-align:center;
+  padding:24px 15px;
+  background:#170e13;
+  color:#a98b89;
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+@keyframes fade {
+  from {
+    opacity:0;
+    transform:translateY(12px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media(max-width:680px) {
+  section {
+    padding:72px 18px;
+  }
+
+  .gallery-grid {
+    grid-template-columns:1fr;
+    max-width:480px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .photo-card img {
+    height:390px;
+  }
+
+  .photo-card.second img {
+    height:320px;
+  }
+
+  .letter-card {
+    padding:28px 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME PAGE -->
+
+<section class="hero">
+
+ <div class="hero-inner">
+
+  <div class="eyebrow">
+   A little something, made just for you
+  </div>
+
+  <div class="tiny-heart">♡</div>
+
+  <h1 class="serif">
+   Dear <em>Natali.</em>
+  </h1>
+
+  <div class="eyebrow">
+   From Nametso, with love
+  </div>
+
+  <p class="intro">
+   Not every beautiful thing needs a special occasion.
+   Sometimes, you simply deserve a reminder
+   of how loved you are.
+  </p>
+
+  <a class="btn" href="#little-things">
+   A little surprise awaits
+  </a>
+
+ </div>
+
+ <div class="scroll-note">
+  SCROLL DOWN · THERE'S MORE
+ </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="intro-section" id="little-things">
+
+ <div class="wrap">
+
+  <div class="eyebrow">
+   A note before you continue
+  </div>
+
+  <h2 class="serif">
+   It's the little things<br>
+   <em>that make you, you.</em>
+  </h2>
+
+  <div class="flourish">✦</div>
+
+  <p class="copy">
+   Your smile, the sound of your voice, the way you make me laugh,
+   and all those little moments that might seem ordinary to you.
+   I notice them. I remember them. And somehow, they make me
+   love you even more.
+  </p>
+
+  <p class="copy">
+   I wanted to put a few pieces of my heart into one little place,
+   so whenever you need a reminder, you can come back here.
+  </p>
+
+ </div>
+
+</section>
+
+
+<!-- HIS PHOTOGRAPHS -->
+
+<section class="gallery">
+
+ <div class="wrap">
+
+  <div class="eyebrow">
+   A face I never get tired of seeing
+  </div>
+
+  <h2 class="serif">
+   My favourite view.
+  </h2>
+
+  <div class="gallery-grid">
+
+   <div class="photo-card">
+
+    <img
+     src="images/natali-full-photo.jpg"
+     alt="A favourite photograph of Natali"
+    >
+
+    <div class="photo-caption">
+     Looking good, as usual. ♡
+    </div>
+
+   </div>
+
+   <div>
+
+    <div class="photo-card second">
+
+     <img
+      src="images/natali-smile-photo.jpg"
+      alt="A smiling photograph of Natali"
+     >
+
+     <div class="photo-caption">
+      That smile of yours.
+     </div>
+
+    </div>
+
+    <p class="gallery-note">
+     I hope you know that these are the kinds of moments
+     I treasure. Not because everything has to be perfect,
+     but because they're yours.
+    </p>
+
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- LOVE LETTER -->
+
+<section class="letter-section" id="letter">
+
+ <div class="letter-card">
+
+  <div class="eyebrow">
+   A letter from my heart
+  </div>
+
+  <div class="salutation">
+   My dearest Natali,
+  </div>
+
+  <p>
+   I have been thinking about how to put my feelings into words,
+   and honestly, I don't think there are enough words in the world
+   to explain just how much you mean to me. But I'll try,
+   because you deserve to hear it.
+  </p>
+
+  <p>
+   I love you. Not just in the big, obvious ways, but in the quiet
+   little ways too. I love seeing your face pop up on my phone.
+   I love hearing your voice, even when we have nothing particularly
+   important to talk about. I love the laughter, the teasing,
+   the conversations, and those moments when simply knowing
+   you're there makes my day feel a little lighter.
+  </p>
+
+  <p>
+   I admire the man you are, Natali. I know you have your own
+   responsibilities, your own plans, your own difficult days
+   and things you're working towards. I may not always know
+   exactly what is on your mind, but I want you to know that
+   I see you, I appreciate you, and I am proud of the person you are.
+  </p>
+
+  <p>
+   I don't expect us to have a perfect story. Real love isn't
+   about getting everything right every single day. It's about
+   being genuine, being patient with each other, making room
+   for laughter, learning as we go, and continuing to show up.
+   I want us to keep creating memories that we'll look back on
+   and smile about. I want the silly moments, the serious talks,
+   the unexpected adventures, the peaceful days and all the
+   little things in between.
+  </p>
+
+  <p>
+   Sometimes I wish I could reach through the phone,
+   give you the longest hug, kiss your forehead and remind you
+   in person that you are so very special to me. Until I can do that,
+   let this little page be a reminder: somewhere, there is a girl
+   called Nametso who thinks about you, smiles because of you,
+   and loves you more than she probably says out loud.
+  </p>
+
+  <p>
+   Thank you for being part of my life. Thank you for the moments
+   we've shared and for the memories still waiting for us.
+   I hope you never feel that you have to be someone else
+   to be loved by me. I want the real you — on your best days
+   and on the days when life feels a little heavy.
+  </p>
+
+  <p>
+   If I could make one wish for us, it would be that we never
+   stop finding reasons to choose each other, to laugh together
+   and to make each other feel appreciated. I want you to feel
+   loved, respected, wanted and safe with me.
+  </p>
+
+  <p>
+   And just so we're clear, handsome: you are still my favourite
+   notification. Don't let that get to your head, though.
+   I still expect you to behave. 😂♡
+  </p>
+
+  <div class="signature">
+   All my love, always,<br>
+   Nametso ♡
+  </div>
+
+
+  <!-- SECRET MESSAGE -->
+
+  <div class="secret-wrap">
+
+   <button class="btn" onclick="revealSecret()">
+    One last little thing...
+   </button>
+
+   <div class="secret" id="secret">
+
+    <p>
+     In case you ever forget: I am very, very fond of you.
+     Ridiculously fond, actually. And yes, Natali,
+     I still have a crush on you. ♡
+    </p>
+
+    <div class="signature">
+     Your girl, Nametso.
+    </div>
+
+   </div>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+<!-- FINAL MESSAGE -->
+
+<section class="final">
+
+ <div>
+
+  <div class="eyebrow">
+   If you remember only one thing
+  </div>
+
+  <h2 class="serif">
+   It will always<br>
+   <em>be you.</em>
+  </h2>
+
+  <p>
+   One heart. One special person. A whole lot of love.
+  </p>
+
+  <div class="signature">
+   Yours, Nametso ♡
+  </div>
+
+ </div>
+
+</section>
+
+
+<footer>
+ MADE WITH LOVE · JUST FOR NATALI · NAMETSO ♡
+</footer>
+
+
+<!-- INTERACTIVE SECRET MESSAGE -->
+
+<script>
+
+function revealSecret() {
+
+ const note = document.getElementById("secret");
+
+ note.style.display = "block";
+
+ note.scrollIntoView({
+  behavior:"smooth",
+  block:"center"
+ });
+
+}
+
+</script>
+
+</body>
+</html>
